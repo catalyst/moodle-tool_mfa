@@ -42,7 +42,7 @@ class factor_email_renderer extends plugin_renderer_base {
         $messagestrings = ['secret' => $instance->secret, 'link' => $authurlstring];
 
         $blockurl = new \moodle_url('/admin/tool/mfa/factor/email/email.php',
-            ['instance' => $instanceid]);
+            ['instance' => $instanceid, 'secret' => $instance->secret]);
         $blockurlstring = \html_writer::link($blockurl, get_string('email:link', 'factor_email'));
 
         $templateinfo = [
@@ -69,8 +69,8 @@ class factor_email_renderer extends plugin_renderer_base {
     private function get_ip_location_origin_string(string $ipaddress): string {
         try {
             $geoinfo = iplookup_find_location($ipaddress);
-            $city = $geoinfo['city'] ?: '';
-            $country = $geoinfo['country'] ?: '';
+            $city = $geoinfo['city'] ?? '';
+            $country = $geoinfo['country'] ?? '';
 
             // It's possible for errors to be returned, or the geo lookup to simply be empty.
             // In these cases, we want to return the 'unknown' string.
